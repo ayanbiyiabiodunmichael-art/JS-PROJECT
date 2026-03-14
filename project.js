@@ -57,7 +57,7 @@ async function handleLogin(e) {
         localStorage.setItem('user', JSON.stringify(user));
         localStorage.setItem('token', 'dummy-token-' + Date.now());
         
-        window.location.href = 'dashboard.html';
+        window.location.href = '/dashboard.html';
     }, 1000);
 }
 
@@ -116,7 +116,7 @@ async function handleSignup(e) {
         
 
         setTimeout(() => {
-            window.location.href = 'dashboard.html';
+            window.location.href = '/dashboard.html';
         }, 2000);
         
     }, 1000);
@@ -127,7 +127,7 @@ function checkAuth() {
     const user = localStorage.getItem('user');
     
     if (!token || !user) {
-        window.location.href = 'login.html';
+        window.location.href = '/index.html';
         return null;
     }
     
@@ -138,7 +138,7 @@ function logout() {
     localStorage.removeItem('user');
     localStorage.removeItem('token');
     localStorage.removeItem('bookmarks');
-    window.location.href = 'login.html';
+    window.location.href = '/index.html';
 }
 
 function displayUserInfo(user) {
